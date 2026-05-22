@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ujian Online Pemrograman Web</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --bg-color: #f5f7fa;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* Identity Form Styling */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        /* Question Styling */
+        .question {
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .options label {
+            display: block;
+            padding: 10px;
+            background: #f9f9f9;
+            margin-bottom: 8px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .options label:hover {
+            background: #f0f4f8;
+        }
+
+        .options input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        /* Submit Button */
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: #27ae60;
+        }
+
+        /* Result Popup */
+        #result {
+            display: none;
+            background: #e8f8f5;
+            border: 2px solid #2ecc71;
+            color: #27ae60;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Ujian Akhir Semester</h1>
+        <h3>Mata Kuliah: Pemrograman Web</h3>
+    </header>
+
+    <form id="quizForm" onsubmit="calculateScore(event)">
+        <!-- Form Identitas Mahasiswa -->
+        <div class="card">
+            <h2>Identitas Mahasiswa</h2>
+            <div class="form-group">
+                <label for="nama">Nama Lengkap:</label>
+                <input type="text" id="nama" required placeholder="Masukkan nama lengkap">
+            </div>
+            <div class="form-group">
+                <label for="nim">NIM:</label>
+                <input type="text" id="nim" required placeholder="Masukkan NIM">
+            </div>
+            <div class="form-group">
+                <label for="kelas">Kelas:</label>
+                <input type="text" id="kelas" required placeholder="Masukkan kelas (contoh: IF-4A)">
+            </div>
+        </div>
+
+        <!-- Hasil Ujian (Sembunyi secara default) -->
+        <div id="result" class="card">
+            <h2>Hasil Ujian</h2>
+            <p id="downloadInfo"></p>
+            <p id="scoreText" style="font-size: 1.5em; font-weight: bold;"></p>
+        </div>
+
+        <!-- 50 Soal Pilihan Ganda -->
+        <!-- Bagian HTML: HTML Dasar -->
+        <div class="card">
+            <p class="question">1. Apa kepanjangan dari HTML?</p>
+            <div class="options">
+                <label><input type="radio" name="q1" value="A" required> A. Hyper Text Markup Language</label>
+                <label><input type="radio" name="q1" value="B"> B. High Text Markup Language</label>
+                <label><input type="radio" name="q1" value="C"> C. Hyper Tabular Markup Language</label>
+                <label><input type="radio" name="q1" value="D"> D. Hyperlink Text Marking Language</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">2. Tag HTML manakah yang digunakan untuk membuat judul terbesar?</p>
+            <div class="options">
+                <label><input type="radio" name="q2" value="A" required> A. &lt;head&gt;</label>
+                <label><input type="radio" name="q2" value="B"> B. &lt;heading&gt;</label>
+                <label><input type="radio" name="q2" value="C"> C. &lt;h6&gt;</label>
+                <label><input type="radio" name="q2" value="D"> D. &lt;h1&gt;</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">3. Karakter apa yang digunakan sebagai penutup tag dalam HTML?</p>
+            <div class="options">
+                <label><input type="radio" name="q3" value="A" required> A. *</label>
+                <label><input type="radio" name="q3" value="B"> B. /</label>
+                <label><input type="radio" name="q3" value="C"> C. \</label>
+                <label><input type="radio" name="q3" value="D"> D. !</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">4. Elemen HTML mana yang digunakan untuk membuat baris baru (line break)?</p>
+            <div class="options">
+                <label><input type="radio" name="q4" value="A" required> A. &lt;break&gt;</label>
+                <label><input type="radio" name="q4" value="B"> B. &lt;lb&gt;</label>
+                <label><input type="radio" name="q4" value="C"> C. &lt;br&gt;</label>
+                <label><input type="radio" name="q4" value="D"> D. &lt;newline&gt;</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">5. Atribut mana yang digunakan untuk menentukan URL halaman yang dituju pada sebuah link?</p>
+            <div class="options">
+                <label><input type="radio" name="q5" value="A" required> A. src</label>
+                <label><input type="radio" name="q5" value="B"> B. href</label>
+                <label><input type="radio" name="q5" value="C"> C. link</label>
+                <label><input type="radio" name="q5" value="D"> D. cit</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">6. Bagaimana cara membuat daftar berurutan (numbered list) di HTML?</p>
+            <div class="options">
+                <label><input type="radio" name="q6" value="A" required> A. &lt;ul&gt;</label>
+                <label><input type="radio" name="q6" value="B"> B. &lt;list&gt;</label>
+                <label><input type="radio" name="q6" value="C"> C. &lt;ol&gt;</label>
+                <label><input type="radio" name="q6" value="D"> D. &lt;dl&gt;</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">7. Tag HTML yang digunakan untuk membuat teks menjadi tebal (bold) secara semantik adalah...</p>
+            <div class="options">
+                <label><input type="radio" name="q7" value="A" required> A. &lt;b&gt;</label>
+                <label><input type="radio" name="q7" value="B"> B. &lt;strong&gt;</label>
+                <label><input type="radio" name="q7" value="C"> C. &lt;italic&gt;</label>
+                <label><input type="radio" name="q7" value="D"> D. &lt;emp&gt;</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">8. Elemen HTML mana yang digunakan untuk mendefinisikan navigasi utama?</p>
+            <div class="options">
+                <label><input type="radio" name="q8" value="A" required> A. &lt;navigate&gt;</label>
+                <label><input type="radio" name="q8" value="B"> B. &lt;section&gt;</label>
+                <label><input type="radio" name="q8" value="C"> C. &lt;nav&gt;</label>
+                <label><input type="radio" name="q8" value="D"> D. &lt;main&gt;</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">9. Apa kegunaan utama dari atribut 'alt' pada tag &lt;img&gt;?</p>
+            <div class="options">
+                <label><input type="radio" name="q9" value="A" required> A. Mengatur ukuran gambar</label>
+                <label><input type="radio" name="q9" value="B"> B. Menentukan resolusi gambar</label>
+                <label><input type="radio" name="q9" value="C"> C. Memberikan teks alternatif jika gambar gagal dimuat</label>
+                <label><input type="radio" name="q9" value="D"> D. Mengubah format gambar</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">10. Atribut HTML mana yang digunakan untuk membuka link di tab baru?</p>
+            <div class="options">
+                <label><input type="radio" name="q10" value="A" required> A. target="_blank"</label>
+                <label><input type="radio" name="q10" value="B"> B. target="new"</label>
+                <label><input type="radio" name="q10" value="C"> C. href="newtab"</label>
+                <label><input type="radio" name="q10" value="D"> D. window="blank"</label>
+            </div>
+        </div>
+
+        <!-- Bagian CSS -->
+        <div class="card">
+            <p class="question">11. Apa kepanjangan dari CSS?</p>
+            <div class="options">
+                <label><input type="radio" name="q11" value="A" required> A. Creative Style Sheets</label>
+                <label><input type="radio" name="q11" value="B"> B. Cascading Style Sheets</label>
+                <label><input type="radio" name="q11" value="C"> C. Computer Style Sheets</label>
+                <label><input type="radio" name="q11" value="D"> D. Colorful Style Sheets</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">12. Di bagian HTML mana kita harus meletakkan link ke file CSS eksternal?</p>
+            <div class="options">
+                <label><input type="radio" name="q12" value="A" required> A. Di dalam body</label>
+                <label><input type="radio" name="q12" value="B"> B. Di bagian paling bawah dokumen</label>
+                <label><input type="radio" name="q12" value="C"> C. Di dalam head</label>
+                <label><input type="radio" name="q12" value="D"> D. Di dalam tag title</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">13. Tag HTML mana yang digunakan untuk menulis internal CSS?</p>
+            <div class="options">
+                <label><input type="radio" name="q13" value="A" required> A. &lt;css&gt;</label>
+                <label><input type="radio" name="q13" value="B"> B. &lt;script&gt;</label>
+                <label><input type="radio" name="q13" value="C"> C. &lt;style&gt;</label>
+                <label><input type="radio" name="q13" value="D"> D. &lt;link&gt;</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">14. Atribut HTML mana yang digunakan untuk mendefinisikan inline styles?</p>
+            <div class="options">
+                <label><input type="radio" name="q14" value="A" required> A. styles</label>
+                <label><input type="radio" name="q14" value="B"> B. class</label>
+                <label><input type="radio" name="q14" value="C"> C. font</label>
+                <label><input type="radio" name="q14" value="D"> D. style</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">15. Properti CSS mana yang digunakan untuk mengubah warna latar belakang?</p>
+            <div class="options">
+                <label><input type="radio" name="q15" value="A" required> A. color</label>
+                <label><input type="radio" name="q15" value="B"> B. background-color</label>
+                <label><input type="radio" name="q15" value="C"> C. bgcolor</label>
+                <label><input type="radio" name="q15" value="D"> D. wall-color</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">16. Bagaimana cara memilih elemen dengan id "demo" di CSS?</p>
+            <div class="options">
+                <label><input type="radio" name="q16" value="A" required> A. .demo</label>
+                <label><input type="radio" name="q16" value="B"> B. #demo</label>
+                <label><input type="radio" name="q16" value="C"> C. *demo</label>
+                <label><input type="radio" name="q16" value="D"> D. demo</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">17. Bagaimana cara memilih elemen dengan class "test" di CSS?</p>
+            <div class="options">
+                <label><input type="radio" name="q17" value="A" required> A. #test</label>
+                <label><input type="radio" name="q17" value="B"> B. test</label>
+                <label><input type="radio" name="q17" value="C"> C. .test</label>
+                <label><input type="radio" name="q17" value="D"> D. *test</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">18. Properti CSS mana yang digunakan untuk mengubah warna teks suatu elemen?</p>
+            <div class="options">
+                <label><input type="radio" name="q18" value="A" required> A. text-color</label>
+                <label><input type="radio" name="q18" value="B"> B. font-color</label>
+                <label><input type="radio" name="q18" value="C"> C. color</label>
+                <label><input type="radio" name="q18" value="D"> D. content-color</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">19. Properti CSS mana yang mengontrol ukuran teks?</p>
+            <div class="options">
+                <label><input type="radio" name="q19" value="A" required> A. font-style</label>
+                <label><input type="radio" name="q19" value="B"> B. text-style</label>
+                <label><input type="radio" name="q19" value="C"> C. font-size</label>
+                <label><input type="radio" name="q19" value="D"> D. text-size</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">20. Dalam CSS Box Model, komponen apa yang berada di antara content dan border?</p>
+            <div class="options">
+                <label><input type="radio" name="q20" value="A" required> A. margin</label>
+                <label><input type="radio" name="q20" value="B"> B. padding</label>
+                <label><input type="radio" name="q20" value="C"> C. spacing</label>
+                <label><input type="radio" name="q20" value="D"> D. outline</label>
+            </div>
+        </div>
+
+        <!-- Bagian JavaScript -->
+        <div class="card">
+            <p class="question">21. Di dalam elemen HTML mana kita meletakkan kode JavaScript?</p>
+            <div class="options">
+                <label><input type="radio" name="q21" value="A" required> A. &lt;js&gt;</label>
+                <label><input type="radio" name="q21" value="B"> B. &lt;javascript&gt;</label>
+                <label><input type="radio" name="q21" value="C"> C. &lt;script&gt;</label>
+                <label><input type="radio" name="q21" value="D"> D. &lt;code&gt;</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">22. Bagaimana cara menulis "Hello World" di kotak alert (pop-up) menggunakan JavaScript?</p>
+            <div class="options">
+                <label><input type="radio" name="q22" value="A" required> A. msgBox("Hello World");</label>
+                <label><input type="radio" name="q22" value="B"> B. alertBox("Hello World");</label>
+                <label><input type="radio" name="q22" value="C"> C. msg("Hello World");</label>
+                <label><input type="radio" name="q22" value="D"> D. alert("Hello World");</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">23. Bagaimana cara membuat fungsi (function) di JavaScript?</p>
+            <div class="options">
+                <label><input type="radio" name="q23" value="A" required> A. function myFunction()</label>
+                <label><input type="radio" name="q23" value="B"> B. function:myFunction()</label>
+                <label><input type="radio" name="q23" value="C"> C. create myFunction()</label>
+                <label><input type="radio" name="q23" value="D"> D. def myFunction()</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">24. Bagaimana cara memanggil fungsi bernama "myFunction"?</p>
+            <div class="options">
+                <label><input type="radio" name="q24" value="A" required> A. call myFunction()</label>
+                <label><input type="radio" name="q24" value="B"> B. myFunction()</label>
+                <label><input type="radio" name="q24" value="C"> C. call function myFunction()</label>
+                <label><input type="radio" name="q24" value="D"> D. run myFunction()</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">25. Bagaimana cara menulis kondisi IF di JavaScript?</p>
+            <div class="options">
+                <label><input type="radio" name="q25" value="A" required> A. if i = 5 then</label>
+                <label><input type="radio" name="q25" value="B"> B. if i == 5 then</label>
+                <label><input type="radio" name="q25" value="C"> C. if (i == 5)</label>
+                <label><input type="radio" name="q25" value="D"> D. if i = 5</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">26. Operator mana yang digunakan untuk membandingkan nilai dan tipe data sekaligus di JavaScript?</p>
+            <div class="options">
+                <label><input type="radio" name="q26" value="A" required> A. =</label>
+                <label><input type="radio" name="q26" value="B"> B. ==</label>
+                <label><input type="radio" name="q26" value="C"> C. ===</label>
+                <label><input type="radio" name="q26" value="D"> D. !=</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">27. Bagaimana cara memulai perulangan FOR di JavaScript?</p>
+            <div class="options">
+                <label><input type="radio" name="q27" value="A" required> A. for (i <= 5; i++)</label>
+                <label><input type="radio" name="q27" value="B"> B. for (let i = 0; i <= 5; i++)</label>
+                <label><input type="radio" name="q27" value="C"> C. for i = 1 to 5</label>
+                <label><input type="radio" name="q27" value="D"> D. for (let i = 0; i <= 5)</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">28. Cara yang benar untuk menulis komentar satu baris di JavaScript adalah...</p>
+            <div class="options">
+                <label><input type="radio" name="q28" value="A" required> A. ' Ini komentar</label>
+                <label><input type="radio" name="q28" value="B"> B. // Ini komentar</label>
+                <label><input type="radio" name="q28" value="C"> C. &lt;!-- Ini komentar --&gt;</label>
+                <label><input type="radio" name="q28" value="D"> D. /* Ini komentar */</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">29. Cara yang benar untuk membuat array di JavaScript adalah...</p>
+            <div class="options">
+                <label><input type="radio" name="q29" value="A" required> A. let colors = "red", "green", "blue"</label>
+                <label><input type="radio" name="q29" value="B"> B. let colors = (1:"red", 2:"green", 3:"blue")</label>
+                <label><input type="radio" name="q29" value="C"> C. let colors = ["red", "green", "blue"]</label>
+                <label><input type="radio" name="q29" value="D"> D. let colors = dict("red", "green", "blue")</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">30. Keyword mana yang digunakan untuk mendeklarasikan variabel yang nilainya tidak dapat diubah (konstan)?</p>
+            <div class="options">
+                <label><input type="radio" name="q30" value="A" required> A. var</label>
+                <label><input type="radio" name="q30" value="B"> B. let</label>
+                <label><input type="radio" name="q30" value="C"> C. constant</label>
+                <label><input type="radio" name="q30" value="D"> D. const</label>
+            </div>
+        </div>
+
+        <!-- Bagian PHP & Backend -->
+        <div class="card">
+            <p class="question">31. Apa kepanjangan dari PHP?</p>
+            <div class="options">
+                <label><input type="radio" name="q31" value="A" required> A. Private Home Page</label>
+                <label><input type="radio" name="q31" value="B"> B. PHP: Hypertext Preprocessor</label>
+                <label><input type="radio" name="q31" value="C"> C. Personal Hypertext Processor</label>
+                <label><input type="radio" name="q31" value="D"> D. Programmable Home Page</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">32. File skrip PHP biasanya diakhiri dengan ekstensi...</p>
+            <div class="options">
+                <label><input type="radio" name="q32" value="A" required> A. .html</label>
+                <label><input type="radio" name="q32" value="B"> B. .php</label>
+                <label><input type="radio" name="q32" value="C"> C. .xml</label>
+                <label><input type="radio" name="q32" value="D"> D. .js</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">33. Sintaks mana yang digunakan untuk mencetak teks di PHP?</p>
+            <div class="options">
+                <label><input type="radio" name="q33" value="A" required> A. print() atau echo</label>
+                <label><input type="radio" name="q33" value="B"> B. document.write()</label>
+                <label><input type="radio" name="q33" value="C"> C. Console.WriteLine()</label>
+                <label><input type="radio" name="q33" value="D"> D. System.out.print()</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">34. Semua variabel dalam PHP harus dimulai dengan simbol...</p>
+            <div class="options">
+                <label><input type="radio" name="q34" value="A" required> A. &</label>
+                <label><input type="radio" name="q34" value="B"> B. !</label>
+                <label><input type="radio" name="q34" value="C"> C. $</label>
+                <label><input type="radio" name="q34" value="D"> D. #</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">35. Karakter apa yang digunakan untuk mengakhiri setiap baris pernyataan di PHP?</p>
+            <div class="options">
+                <label><input type="radio" name="q35" value="A" required> A. Titik (.)</label>
+                <label><input type="radio" name="q35" value="B"> B. Titik koma (;)</label>
+                <label><input type="radio" name="q35" value="C"> C. Newline</label>
+                <label><input type="radio" name="q35" value="D"> D. Slash (/)</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">36. Superglobal PHP mana yang digunakan untuk mengumpulkan data form setelah submit dengan method "get"?</p>
+            <div class="options">
+                <label><input type="radio" name="q36" value="A" required> A. $_POST</label>
+                <label><input type="radio" name="q36" value="B"> B. $_GET</label>
+                <label><input type="radio" name="q36" value="C"> C. $_REQUEST</label>
+                <label><input type="radio" name="q36" value="D"> D. $HTTP_GET_VARS</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">37. Manakah di bawah ini yang merupakan web server populer untuk menjalankan PHP?</p>
+            <div class="options">
+                <label><input type="radio" name="q37" value="A" required> A. Apache</label>
+                <label><input type="radio" name="q37" value="B"> B. MySQL</label>
+                <label><input type="radio" name="q37" value="C"> C. MongoDB</label>
+                <label><input type="radio" name="q37" value="D"> D. Oracle</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">38. Fungsi PHP mana yang digunakan untuk membuka koneksi ke database MySQL?</p>
+            <div class="options">
+                <label><input type="radio" name="q38" value="A" required> A. db_connect()</label>
+                <label><input type="radio" name="q38" value="B"> B. mysqli_connect()</label>
+                <label><input type="radio" name="q38" value="C"> C. open_mysql()</label>
+                <label><input type="radio" name="q38" value="D"> D. connect_db()</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">39. Bagaimana cara membuat komentar multi-baris di PHP?</p>
+            <div class="options">
+                <label><input type="radio" name="q39" value="A" required> A. &lt;!-- komentar --&gt;</label>
+                <label><input type="radio" name="q39" value="B"> B. // komentar //</label>
+                <label><input type="radio" name="q39" value="C"> C. /* komentar */</label>
+                <label><input type="radio" name="q39" value="D"> D. # komentar #</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">40. Apa fungsi dari perintah `session_start()` pada PHP?</p>
+            <div class="options">
+                <label><input type="radio" name="q40" value="A" required> A. Menghapus sesi lama</label>
+                <label><input type="radio" name="q40" value="B"> B. Memulai atau melanjutkan session yang ada</label>
+                <label><input type="radio" name="q40" value="C"> C. Mengirimkan data cookie</label>
+                <label><input type="radio" name="q40" value="D"> D. Menutup koneksi database</label>
+            </div>
+        </div>
+
+        <!-- Bagian Umum, HTTP, & SQL -->
+        <div class="card">
+            <p class="question">41. Apa kepanjangan dari HTTP?</p>
+            <div class="options">
+                <label><input type="radio" name="q41" value="A" required> A. Hyper Text Transfer Protocol</label>
+                <label><input type="radio" name="q41" value="B"> B. Hyper Text Transmission Program</label>
+                <label><input type="radio" name="q41" value="C"> C. High Text Transfer Process</label>
+                <label><input type="radio" name="q41" value="D"> D. Hyperlink Transmission Protocol</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">42. Status code HTTP "404" berarti...</p>
+            <div class="options">
+                <label><input type="radio" name="q42" value="A" required> A. OK (Berhasil)</label>
+                <label><input type="radio" name="q42" value="B"> B. Internal Server Error</label>
+                <label><input type="radio" name="q42" value="C"> C. Forbidden (Terlarang)</label>
+                <label><input type="radio" name="q42" value="D"> D. Not Found (Tidak Ditemukan)</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">43. Method HTTP manakah yang datanya tidak terlihat pada URL saat mengirimkan form?</p>
+            <div class="options">
+                <label><input type="radio" name="q43" value="A" required> A. GET</label>
+                <label><input type="radio" name="q43" value="B"> B. POST</label>
+                <label><input type="radio" name="q43" value="C"> C. PUT</label>
+                <label><input type="radio" name="q43" value="D"> D. HEAD</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">44. Apa kepanjangan dari SQL?</p>
+            <div class="options">
+                <label><input type="radio" name="q44" value="A" required> A. Strong Query Language</label>
+                <label><input type="radio" name="q44" value="B"> B. Structured Query Language</label>
+                <label><input type="radio" name="q44" value="C"> C. Simple Question Language</label>
+                <label><input type="radio" name="q44" value="D"> D. Server Queue Language</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">45. Perintah SQL mana yang digunakan untuk mengambil data dari database?</p>
+            <div class="options">
+                <label><input type="radio" name="q45" value="A" required> A. EXTRACT</label>
+                <label><input type="radio" name="q45" value="B"> B. GET</label>
+                <label><input type="radio" name="q45" value="C"> C. OPEN</label>
+                <label><input type="radio" name="q45" value="D"> D. SELECT</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">46. Manakah yang merupakan contoh Database Management System (DBMS) berbasis relasional?</p>
+            <div class="options">
+                <label><input type="radio" name="q46" value="A" required> A. MySQL</label>
+                <label><input type="radio" name="q46" value="B"> B. VS Code</label>
+                <label><input type="radio" name="q46" value="C"> C. NodeJS</label>
+                <label><input type="radio" name="q46" value="D"> D. JSON</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">47. Di dalam arsitektur MVC, huruf 'V' singkatan dari...</p>
+            <div class="options">
+                <label><input type="radio" name="q47" value="A" required> A. Variable</label>
+                <label><input type="radio" name="q47" value="B"> B. Vector</label>
+                <label><input type="radio" name="q47" value="C"> C. View</label>
+                <label><input type="radio" name="q47" value="D"> D. Validation</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">48. Format data ringan yang sering digunakan untuk pertukaran data antar client-server adalah...</p>
+            <div class="options">
+                <label><input type="radio" name="q48" value="A" required> A. XML Only</label>
+                <label><input type="radio" name="q48" value="B"> B. JSON</label>
+                <label><input type="radio" name="q48" value="C"> C. TXT</label>
+                <label><input type="radio" name="q48" value="D"> D. DOCX</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">49. Elemen `<meta>` pada HTML diletakkan di dalam tag...</p>
+            <div class="options">
+                <label><input type="radio" name="q49" value="A" required> A. &lt;body&gt;</label>
+                <label><input type="radio" name="q49" value="B"> B. &lt;footer&gt;</label>
+                <label><input type="radio" name="q49" value="C"> C. &lt;head&gt;</label>
+                <label><input type="radio" name="q49" value="D"> D. &lt;div&gt;</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="question">50. Apa kegunaan dari framework CSS seperti Bootstrap?</p>
+            <div class="options">
+                <label><input type="radio" name="q50" value="A" required> A. Mengamankan database dari SQL Injection</label>
+                <label><input type="radio" name="q50" value="B"> B. Mempercepat proses pembuatan desain web yang responsif</label>
+                <label><input type="radio" name="q50" value="C"> C. Mengganti peran server-side programming</label>
+                <label><input type="radio" name="q50" value="D"> D. Menjalankan fungsi logika matematika rumit</label>
+            </div>
+        </div>
+
+        <!-- Tombol Selesai -->
+        <button type="submit" class="btn-submit">Selesai & Kirim Jawaban</button>
+    </form>
+</div>
+
+<script>
+    // Kunci jawaban ujian (Total 50)
+    const correctAnswers = {
+        q1: 'A', q2: 'D', q3: 'B', q4: 'C', q5: 'B', q6: 'C', q7: 'B', q8: 'C', q9: 'C', q10: 'A',
+        q11: 'B', q12: 'C', q13: 'C', q14: 'D', q15: 'B', q16: 'B', q17: 'C', q18: 'C', q19: 'C', q20: 'B',
+        q21: 'C', q22: 'D', q23: 'A', q24: 'B', q25: 'C', q26: 'C', q27: 'B', q28: 'B', q29: 'C', q30: 'D',
+        q31: 'B', q32: 'B', q33: 'A', q34: 'C', q35: 'B', q36: 'B', q37: 'A', q38: 'B', q39: 'C', q40: 'B',
+        q41: 'A', q42: 'D', q43: 'B', q44: 'B', q45: 'D', q46: 'A', q47: 'C', q48: 'B', q49: 'C', q50: 'B'
+    };
+
+    function calculateScore(event) {
+        event.preventDefault(); // Mencegah reload halaman saat submit form
+
+        // Mengambil data identitas mahasiswa
+        const nama = document.getElementById('nama').value;
+        const nim = document.getElementById('nim').value;
+        const kelas = document.getElementById('kelas').value;
+
+        let score = 0;
+        const totalQuestions = 50;
+        const form = document.getElementById('quizForm');
+        const formData = new FormData(form);
+
+        // Menghitung jumlah jawaban yang benar
+        for (let key in correctAnswers) {
+            if (formData.get(key) === correctAnswers[key]) {
+                score++;
+            }
+        }
+
+        // Hitung nilai akhir dalam skala 100
+        const finalGrade = (score / totalQuestions) * 100;
+
+        // Tampilkan hasil di bagian atas aplikasi
+        const resultDiv = document.getElementById('result');
+        const downloadInfo = document.getElementById('downloadInfo');
+        const scoreText = document.getElementById('scoreText');
+
+        downloadInfo.innerHTML = `<strong>Terima kasih telah mengikuti ujian!</strong><br>Nama: ${nama} | NIM: ${nim} | Kelas: ${kelas}`;
+        scoreText.innerText = `Jumlah Benar: ${score} dari ${totalQuestions} Soal | Nilai Akhir: ${finalGrade}`;
+        
+        resultDiv.style.display = 'block';
+
+        // Menggulung halaman otomatis ke bagian atas untuk melihat hasil
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+</script>
+
+</body>
+</html>
